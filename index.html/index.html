@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>パーソナル腸活アドバイス診断</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        .quiz-option {
+            transition: all 0.2s ease-in-out;
+        }
+        .quiz-option:hover {
+            transform: scale(1.02);
+            background-color: #f0fdf4; /* green-50 */
+        }
+        .quiz-option input:checked + label {
+            background-color: #22c55e; /* green-500 */
+            color: white;
+            border-color: #16a34a; /* green-600 */
+        }
+        .result-card {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.5s forwards;
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">パーソナル腸活アドバイス診断</h1>
+            <p class="mt-2 text-gray-600">簡単な質問に答えて、あなたの腸に合ったケアを見つけましょう。</p>
+        </header>
+
+        <div id="quiz-section" class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+            <!-- Question 1 -->
+            <div class="mb-8">
+                <h2 class="text-xl font-bold mb-4"><span class="text-green-600">Q1.</span> あなたの年代を教えてください。</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="quiz-option"><input type="radio" name="age" id="age_20s" value="20s" class="hidden"><label for="age_20s" class="block cursor-pointer p-4 border rounded-lg text-center">20代</label></div>
+                    <div class="quiz-option"><input type="radio" name="age" id="age_30s" value="30s" class="hidden"><label for="age_30s" class="block cursor-pointer p-4 border rounded-lg text-center">30代</label></div>
+                    <div class="quiz-option"><input type="radio" name="age" id="age_40s" value="40s" class="hidden"><label for="age_40s" class="block cursor-pointer p-4 border rounded-lg text-center">40代</label></div>
+                    <div class="quiz-option"><input type="radio" name="age" id="age_50s" value="50s" class="hidden"><label for="age_50s" class="block cursor-pointer p-4 border rounded-lg text-center">50代以上</label></div>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="mb-8">
+                <h2 class="text-xl font-bold mb-4"><span class="text-green-600">Q2.</span> 最近、特に気になるお腹の悩みは？</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="quiz-option"><input type="radio" name="concern" id="concern_constipation" value="constipation" class="hidden"><label for="concern_constipation" class="block cursor-pointer p-4 border rounded-lg text-center">便秘がち・お腹が重い</label></div>
+                    <div class="quiz-option"><input type="radio" name="concern" id="concern_diarrhea" value="diarrhea" class="hidden"><label for="concern_diarrhea" class="block cursor-pointer p-4 border rounded-lg text-center">お腹がゆるくなりやすい</label></div>
+                    <div class="quiz-option"><input type="radio" name="concern" id="concern_bloating" value="bloating" class="hidden"><label for="concern_bloating" class="block cursor-pointer p-4 border rounded-lg text-center">お腹のハリ・ガスが気になる</label></div>
+                    <div class="quiz-option"><input type="radio" name="concern" id="concern_stress" value="stress" class="hidden"><label for="concern_stress" class="block cursor-pointer p-4 border rounded-lg text-center">ストレスを感じやすい</label></div>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="mb-8">
+                <h2 class="text-xl font-bold mb-4"><span class="text-green-600">Q3.</span> あなたの生活習慣で近いものは？</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="quiz-option"><input type="radio" name="lifestyle" id="lifestyle_sedentary" value="sedentary" class="hidden"><label for="lifestyle_sedentary" class="block cursor-pointer p-4 border rounded-lg text-center">運動はあまりしない</label></div>
+                    <div class="quiz-option"><input type="radio" name="lifestyle" id="lifestyle_disorder" value="disorder" class="hidden"><label for="lifestyle_disorder" class="block cursor-pointer p-4 border rounded-lg text-center">食生活が乱れがち</label></div>
+                    <div class="quiz-option"><input type="radio" name="lifestyle" id="lifestyle_sleep" value="sleep" class="hidden"><label for="lifestyle_sleep" class="block cursor-pointer p-4 border rounded-lg text-center">睡眠不足を感じる</label></div>
+                    <div class="quiz-option"><input type="radio" name="lifestyle" id="lifestyle_good" value="good" class="hidden"><label for="lifestyle_good" class="block cursor-pointer p-4 border rounded-lg text-center">特に問題ない</label></div>
+                </div>
+            </div>
+            
+            <button id="submitBtn" class="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-700 transition-colors">診断する</button>
+            <p id="error-msg" class="text-red-500 text-center mt-4 hidden">すべての質問に回答してください。</p>
+        </div>
+
+        <div id="result-section" class="hidden mt-12 max-w-4xl mx-auto">
+            <h2 class="text-center text-3xl font-bold mb-8">あなたへの腸活アドバイス</h2>
+            <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg">
+                <div id="advice-container" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- 食事アドバイス -->
+                    <div id="food-advice">
+                        <h3 class="text-2xl font-bold text-green-600 mb-4 flex items-center">
+                            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            食事のアドバイス
+                        </h3>
+                        <ul class="space-y-3" id="food-list"></ul>
+                    </div>
+                    <!-- 生活習慣アドバイス -->
+                    <div id="lifestyle-advice">
+                        <h3 class="text-2xl font-bold text-green-600 mb-4 flex items-center">
+                            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                            生活習慣のアドバイス
+                        </h3>
+                        <ul class="space-y-3" id="lifestyle-list"></ul>
+                    </div>
+                </div>
+            </div>
+             <button id="resetBtn" class="block mx-auto mt-8 bg-gray-500 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-600 transition-colors">もう一度診断する</button>
+        </div>
+    </div>
+
+<script>
+const adviceDB = {
+    food: [
+        { text: "発酵食品（ヨーグルト、納豆、キムチ、味噌）で善玉菌を補給しましょう。", tags: ['general', 'constipation', 'bloating', 'disorder'] },
+        { text: "水溶性食物繊維（海藻、きのこ、大麦、果物）を意識して食べ、便を柔らかくしましょう。", tags: ['constipation'] },
+        { text: "不溶性食物繊維（玄米、ごぼう、豆類）もバランス良く摂り、便のかさを増やしましょう。", tags: ['constipation'] },
+        { text: "オリゴ糖（玉ねぎ、ごぼう、バナナ）や乳酸菌を含む食品で、善玉菌を育てましょう。", tags: ['general', 'constipation', 'bloating'] },
+        { text: "温かい飲み物や食事で、お腹を冷やさないようにしましょう。腸の動きが活発になります。", tags: ['diarrhea', 'bloating'] },
+        { text: "消化の良いもの（豆腐、白身魚、うどん）を選び、腸への負担を減らしましょう。", tags: ['diarrhea', 'stress'] },
+        { text: "よく噛んで食べることで、消化を助け、ガスの発生を抑えます。", tags: ['bloating', 'general'] },
+        { text: "香辛料や脂っこい食事、カフェインの摂りすぎは避け、腸への刺激を減らしましょう。", tags: ['diarrhea', 'stress'] },
+        { text: "加工食品や外食に偏らず、野菜や果物を中心としたバランスの良い食事を心がけましょう。", tags: ['disorder', 'general'] },
+        { text: "特に50代以上の方は、骨の健康も考え、乳製品や小魚でカルシウムを意識しましょう。", tags: ['50s'] },
+    ],
+    lifestyle: [
+        { text: "毎日30分程度のウォーキングなど、適度な運動を習慣にしましょう。腸の動きが活発になります。", tags: ['general', 'constipation', 'stress', 'sedentary'] },
+        { text: "朝起きたら、まず一杯の常温の水か白湯を飲む習慣をつけ、腸を目覚めさせましょう。", tags: ['constipation', 'general'] },
+        { text: "7時間以上の質の良い睡眠を心がけましょう。自律神経が整い、腸の働きも安定します。", tags: ['general', 'stress', 'sleep'] },
+        { text: "ぬるめのお風呂にゆっくり浸かるなど、リラックスする時間を作りましょう。", tags: ['stress', 'sleep'] },
+        { text: "毎日同じ時間にトイレに行く習慣をつけ、排便のリズムを作りましょう。", tags: ['constipation'] },
+        { text: "デスクワークの方は1時間に1回立ち上がり、軽いストレッチで体を動かしましょう。", tags: ['sedentary', 'bloating'] },
+        { text: "ストレスは腸に直結します。趣味の時間や深呼吸で、上手にストレスを発散させましょう。", tags: ['stress', 'diarrhea'] },
+        { text: "特に30代、40代は仕事や家庭で多忙になりがち。意識的に休息を取り入れましょう。", tags: ['30s', '40s', 'stress'] },
+    ]
+};
+
+const submitBtn = document.getElementById('submitBtn');
+const resetBtn = document.getElementById('resetBtn');
+const errorMsg = document.getElementById('error-msg');
+const quizSection = document.getElementById('quiz-section');
+const resultSection = document.getElementById('result-section');
+const foodList = document.getElementById('food-list');
+const lifestyleList = document.getElementById('lifestyle-list');
+
+submitBtn.addEventListener('click', () => {
+    const age = document.querySelector('input[name="age"]:checked');
+    const concern = document.querySelector('input[name="concern"]:checked');
+    const lifestyle = document.querySelector('input[name="lifestyle"]:checked');
+
+    if (!age || !concern || !lifestyle) {
+        errorMsg.classList.remove('hidden');
+        return;
+    }
+    errorMsg.classList.add('hidden');
+
+    const tags = [age.value, concern.value, lifestyle.value, 'general'];
+
+    // Food advice
+    const recommendedFood = adviceDB.food.filter(advice => 
+        advice.tags.some(tag => tags.includes(tag))
+    );
+    const uniqueFood = [...new Map(recommendedFood.map(item => [item.text, item])).values()].slice(0, 4); // 重複削除 & 4つに絞る
+
+    foodList.innerHTML = '';
+    uniqueFood.forEach((advice, index) => {
+        const li = document.createElement('li');
+        li.className = 'result-card flex items-start';
+        li.style.animationDelay = `${index * 0.1}s`;
+        li.innerHTML = `
+            <svg class="w-5 h-5 mr-3 mt-1 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span>${advice.text}</span>
+        `;
+        foodList.appendChild(li);
+    });
+
+    // Lifestyle advice
+    const recommendedLifestyle = adviceDB.lifestyle.filter(advice => 
+        advice.tags.some(tag => tags.includes(tag))
+    );
+    const uniqueLifestyle = [...new Map(recommendedLifestyle.map(item => [item.text, item])).values()].slice(0, 4); // 重複削除 & 4つに絞る
+
+    lifestyleList.innerHTML = '';
+    uniqueLifestyle.forEach((advice, index) => {
+        const li = document.createElement('li');
+        li.className = 'result-card flex items-start';
+        li.style.animationDelay = `${(uniqueFood.length + index) * 0.1}s`;
+        li.innerHTML = `
+             <svg class="w-5 h-5 mr-3 mt-1 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span>${advice.text}</span>
+        `;
+        lifestyleList.appendChild(li);
+    });
+
+
+    quizSection.classList.add('hidden');
+    resultSection.classList.remove('hidden');
+});
+
+resetBtn.addEventListener('click', () => {
+    quizSection.classList.remove('hidden');
+    resultSection.classList.add('hidden');
+    document.querySelector('form').reset();
+    
+    const checkedRadios = document.querySelectorAll('input[type="radio"]:checked');
+    checkedRadios.forEach(radio => radio.checked = false);
+});
+</script>
+</body>
+</html>
